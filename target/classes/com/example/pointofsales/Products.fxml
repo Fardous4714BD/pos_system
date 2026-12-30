@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pointofsales.controllers.ProductsController"
+            prefWidth="1280.0" prefHeight="800.0"
+            style="-fx-background-color: #F4F7FC;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" prefHeight="76"
+              style="-fx-background-color: white; -fx-border-color: transparent transparent #E5EAF2 transparent; -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="12" right="30" bottom="12" left="30"/></padding>
+            <VBox spacing="3">
+                <Label text="Product Management" style="-fx-text-fill: #172B4D; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                <Label text="Manage your shop inventory and product information" style="-fx-text-fill: #8290A5; -fx-font-size: 12px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="FM GADGET POS" style="-fx-text-fill: #24466F; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Button text="←  Dashboard" onAction="#backToDashboard"
+                    style="-fx-background-color: #142B4A; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 11 18;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background: #F4F7FC; -fx-background-color: transparent;">
+            <content>
+                <VBox spacing="20">
+                    <padding><Insets top="26" right="30" bottom="28" left="30"/></padding>
+
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Products" style="-fx-text-fill: #172B4D; -fx-font-size: 21px; -fx-font-weight: bold;"/>
+                            <Label text="Add, view and manage product inventory" style="-fx-text-fill: #8290A5; -fx-font-size: 12px;"/>
+                        </VBox>
+                        <Label text="INVENTORY" style="-fx-background-color: #E7F0FA; -fx-text-fill: #315B87; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 8 13; -fx-background-radius: 20;"/>
+                    </HBox>
+
+                    <HBox spacing="18" alignment="TOP_LEFT">
+                        <VBox spacing="15" prefWidth="350" minWidth="320"
+                              style="-fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #E7EDF5; -fx-border-radius: 14;">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <VBox spacing="4">
+                                <Label text="Product Information" style="-fx-text-fill: #172B4D; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Enter the product details below" style="-fx-text-fill: #98A4B5; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Product Name *" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                <TextField fx:id="productNameField" promptText="Enter product name" prefHeight="39"
+                                           style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                            </VBox>
+                            <VBox spacing="6">
+                                <Label text="Model" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                <TextField fx:id="modelField" promptText="Enter model number" prefHeight="39"
+                                           style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                            </VBox>
+                            <HBox spacing="10">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Price (৳) *" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    <TextField fx:id="priceField" promptText="0.00" prefHeight="39"
+                                               style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Stock Quantity *" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    <TextField fx:id="stockField" promptText="0" prefHeight="39"
+                                               style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                                </VBox>
+                            </HBox>
+                            <VBox spacing="6">
+                                <Label text="Brand *" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                <ComboBox fx:id="brandComboBox" promptText="Select brand" maxWidth="Infinity" prefHeight="39"
+                                          style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                            </VBox>
+                            <VBox spacing="6">
+                                <Label text="Supplier *" style="-fx-text-fill: #52627A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                <ComboBox fx:id="supplierComboBox" promptText="Select supplier" maxWidth="Infinity" prefHeight="39"
+                                          style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                            </VBox>
+
+                            <Separator style="-fx-border-color: #E9EEF5;"/>
+                            <Button text="＋  Add Product" onAction="#addProduct" maxWidth="Infinity" prefHeight="42"
+                                    style="-fx-background-color: #24466F; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                            <HBox spacing="9">
+                                <Button fx:id="updateButton" text="Update" onAction="#updateProduct" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="39"
+                                        style="-fx-background-color: #E8F1FA; -fx-text-fill: #24466F; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                                <Button fx:id="deleteButton" text="Delete" onAction="#deleteProduct" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="39"
+                                        style="-fx-background-color: #FCEBED; -fx-text-fill: #B33B4B; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                            </HBox>
+                            <Button text="Clear Fields" onAction="#clearFields" maxWidth="Infinity" prefHeight="37"
+                                    style="-fx-background-color: #F1F4F8; -fx-text-fill: #65758B; -fx-background-radius: 8;"/>
+                        </VBox>
+
+                        <VBox spacing="14" HBox.hgrow="ALWAYS" minWidth="500"
+                              style="-fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #E7EDF5; -fx-border-radius: 14;">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Product Inventory" style="-fx-text-fill: #172B4D; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                    <Label text="Browse and search all available products" style="-fx-text-fill: #98A4B5; -fx-font-size: 11px;"/>
+                                </VBox>
+                                <Label text="LIVE LIST" style="-fx-text-fill: #23836D; -fx-background-color: #E7F6F1; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 7 10; -fx-background-radius: 20;"/>
+                            </HBox>
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <TextField fx:id="searchField" promptText="Search by name, model, brand or supplier..." HBox.hgrow="ALWAYS" prefHeight="39"
+                                           style="-fx-background-color: #F8FAFD; -fx-border-color: #DDE5EF; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                                <Button text="Search" onAction="#searchProduct" prefHeight="39"
+                                        style="-fx-background-color: #24466F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 0 17;"/>
+                                <Button text="All" onAction="#showAllProducts" prefHeight="39"
+                                        style="-fx-background-color: #EAF0F7; -fx-text-fill: #315B87; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 0 14;"/>
+                            </HBox>
+                            <TableView fx:id="productsTable" VBox.vgrow="ALWAYS" prefHeight="530"
+                                       style="-fx-background-color: white; -fx-border-color: #E7EDF5; -fx-border-radius: 8;">
+                                <columns>
+                                    <TableColumn fx:id="idColumn" text="ID" prefWidth="48"/>
+                                    <TableColumn fx:id="nameColumn" text="Product Name" prefWidth="150"/>
+                                    <TableColumn fx:id="modelColumn" text="Model" prefWidth="95"/>
+                                    <TableColumn fx:id="priceColumn" text="Price (৳)" prefWidth="85"/>
+                                    <TableColumn fx:id="stockColumn" text="Stock" prefWidth="65"/>
+                                    <TableColumn fx:id="brandColumn" text="Brand" prefWidth="95"/>
+                                    <TableColumn fx:id="supplierColumn" text="Supplier" prefWidth="100"/>
+                                </columns>
+                                <placeholder>
+                                    <Label text="No products found" style="-fx-text-fill: #8A96A8; -fx-font-size: 13px;"/>
+                                </placeholder>
+                            </TableView>
+                            <Label text="Tip: Select a product row to load its details into the form." style="-fx-text-fill: #98A4B5; -fx-font-size: 10px;"/>
+                        </VBox>
+                    </HBox>
+                    <HBox alignment="CENTER">
+                        <Label text="FM Gadget POS  •  Inventory Management" style="-fx-text-fill: #9AA6B6; -fx-font-size: 10px;"/>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

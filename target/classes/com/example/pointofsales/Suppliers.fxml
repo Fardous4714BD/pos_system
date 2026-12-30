@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pointofsales.controllers.SuppliersController">
+
+    <!-- ================= HEADER ================= -->
+
+    <top>
+
+        <VBox style="-fx-background-color: #1f2937;">
+
+            <padding>
+                <Insets top="14"
+                        right="20"
+                        bottom="14"
+                        left="20"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT">
+
+                <VBox spacing="3"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="FM GADGET POS"
+                           style="-fx-text-fill: white;
+                                  -fx-font-size: 24px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Point Of Sales Management System"
+                           style="-fx-text-fill: #d1d5db;
+                                  -fx-font-size: 13px;"/>
+
+                </VBox>
+
+                <Button text="DASHBOARD"
+                        onAction="#backToDashboard"
+                        prefWidth="110"
+                        prefHeight="35"
+                        style="-fx-background-color: #374151;
+                               -fx-text-fill: white;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </top>
+
+
+    <!-- ================= CENTER ================= -->
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: white;">
+
+            <content>
+
+                <VBox spacing="15">
+
+                    <padding>
+                        <Insets top="20"
+                                right="25"
+                                bottom="20"
+                                left="25"/>
+                    </padding>
+
+
+                    <!-- TITLE -->
+
+                    <VBox spacing="3">
+
+                        <Label text="Supplier Management"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;"/>
+
+                        <Label text="Manage suppliers and supplier contact information"
+                               style="-fx-font-size: 13px;
+                                      -fx-text-fill: #6b7280;"/>
+
+                    </VBox>
+
+
+                    <!-- ================= FORM ================= -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: #f8fafc;
+                                 -fx-border-color: #d1d5db;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;">
+
+                        <padding>
+                            <Insets top="15"
+                                    right="20"
+                                    bottom="15"
+                                    left="20"/>
+                        </padding>
+
+
+                        <Label text="Supplier Information"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+
+                        <GridPane hgap="12"
+                                  vgap="10">
+
+
+                            <!-- SUPPLIER NAME -->
+
+                            <Label text="Supplier Name:"
+                                   GridPane.rowIndex="0"
+                                   GridPane.columnIndex="0"/>
+
+                            <TextField fx:id="supplierNameField"
+                                       promptText="Enter supplier name"
+                                       prefWidth="250"
+                                       GridPane.rowIndex="0"
+                                       GridPane.columnIndex="1"/>
+
+
+                            <!-- CONTACT NUMBER -->
+
+                            <Label text="Contact Number:"
+                                   GridPane.rowIndex="0"
+                                   GridPane.columnIndex="2"/>
+
+                            <TextField fx:id="contactNumberField"
+                                       promptText="Enter contact number"
+                                       prefWidth="250"
+                                       GridPane.rowIndex="0"
+                                       GridPane.columnIndex="3"/>
+
+
+                            <!-- EMAIL -->
+
+                            <Label text="Email:"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="0"/>
+
+                            <TextField fx:id="emailField"
+                                       promptText="Enter email"
+                                       prefWidth="250"
+                                       GridPane.rowIndex="1"
+                                       GridPane.columnIndex="1"/>
+
+
+                            <!-- ADDRESS -->
+
+                            <Label text="Address:"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="2"/>
+
+                            <TextField fx:id="addressField"
+                                       promptText="Enter address"
+                                       prefWidth="250"
+                                       GridPane.rowIndex="1"
+                                       GridPane.columnIndex="3"/>
+
+                        </GridPane>
+
+
+                        <!-- BUTTONS -->
+
+                        <HBox spacing="10">
+
+                            <Button text="ADD"
+                                    onAction="#addSupplier"
+                                    prefWidth="100"
+                                    prefHeight="35"
+                                    style="-fx-background-color: #16a34a;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 6;"/>
+
+                            <Button text="UPDATE"
+                                    onAction="#updateSupplier"
+                                    prefWidth="100"
+                                    prefHeight="35"
+                                    style="-fx-background-color: #2563eb;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 6;"/>
+
+                            <Button text="DELETE"
+                                    onAction="#deleteSupplier"
+                                    prefWidth="100"
+                                    prefHeight="35"
+                                    style="-fx-background-color: #dc2626;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 6;"/>
+
+                            <Button text="CLEAR"
+                                    onAction="#clearFields"
+                                    prefWidth="100"
+                                    prefHeight="35"
+                                    style="-fx-background-color: #6b7280;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 6;"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ================= SEARCH ================= -->
+
+                    <HBox spacing="10"
+                          alignment="CENTER_LEFT">
+
+                        <TextField fx:id="searchField"
+                                   promptText="Search by supplier name or contact number..."
+                                   prefWidth="350"
+                                   prefHeight="35"/>
+
+                        <Button text="SEARCH"
+                                onAction="#searchSupplier"
+                                prefWidth="100"
+                                prefHeight="35"
+                                style="-fx-background-color: #374151;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 6;"/>
+
+                        <Button text="SHOW ALL"
+                                onAction="#showAllSuppliers"
+                                prefWidth="100"
+                                prefHeight="35"
+                                style="-fx-background-color: #374151;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 6;"/>
+
+                    </HBox>
+
+
+                    <!-- ================= TABLE ================= -->
+
+                    <VBox spacing="8">
+
+                        <Label text="Supplier List"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+
+                        <TableView fx:id="suppliersTable"
+                                   prefHeight="400"
+                                   VBox.vgrow="ALWAYS">
+
+                            <columns>
+
+                                <TableColumn fx:id="idColumn"
+                                             text="ID"
+                                             prefWidth="70"/>
+
+                                <TableColumn fx:id="nameColumn"
+                                             text="Supplier Name"
+                                             prefWidth="220"/>
+
+                                <TableColumn fx:id="contactColumn"
+                                             text="Contact Number"
+                                             prefWidth="170"/>
+
+                                <TableColumn fx:id="emailColumn"
+                                             text="Email"
+                                             prefWidth="220"/>
+
+                                <TableColumn fx:id="addressColumn"
+                                             text="Address"
+                                             prefWidth="280"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+
+                    <!-- ================= FOOTER ================= -->
+
+                    <HBox alignment="CENTER">
+
+                        <Label text="FM Gadget POS © 2026"
+                               style="-fx-text-fill: #6b7280;
+                                      -fx-font-size: 12px;"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

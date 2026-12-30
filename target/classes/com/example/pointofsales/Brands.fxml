@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pointofsales.controllers.BrandsController"
+            style="-fx-background-color: #f4f6f8;">
+
+    <!-- HEADER -->
+    <top>
+        <HBox spacing="20"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #1f2937; -fx-padding: 15 25 15 25;">
+
+            <Label text="FM GADGET POS"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 22px;
+                          -fx-font-weight: bold;"/>
+
+            <Label text="Brand Management"
+                   style="-fx-text-fill: #d1d5db;
+                          -fx-font-size: 15px;"/>
+
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Button text="BACK"
+                    onAction="#backToDashboard"
+                    prefWidth="110"
+                    prefHeight="35"
+                    style="-fx-font-weight: bold;"/>
+
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="true"
+                    style="-fx-background-color: transparent;">
+
+            <VBox spacing="20">
+
+                <padding>
+                    <Insets top="25"
+                            right="30"
+                            bottom="25"
+                            left="30"/>
+                </padding>
+
+                <!-- TITLE -->
+                <Label text="Brand Management"
+                       style="-fx-font-size: 26px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #111827;"/>
+
+                <!-- FORM CARD -->
+                <VBox spacing="15"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10;
+                             -fx-padding: 20;
+                             -fx-border-color: #e5e7eb;
+                             -fx-border-radius: 10;">
+
+                    <Label text="Brand Information"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="15"
+                              vgap="12">
+
+                        <Label text="Brand Name:"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="brandNameField"
+                                   promptText="Enter brand name"
+                                   prefWidth="300"
+                                   GridPane.rowIndex="0"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Country:"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="countryField"
+                                   promptText="Enter country"
+                                   prefWidth="300"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <!-- BUTTONS -->
+                    <HBox spacing="10">
+
+                        <Button text="Add"
+                                onAction="#addBrand"
+                                prefWidth="100"
+                                style="-fx-background-color: #16a34a;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;"/>
+
+                        <Button text="Update"
+                                onAction="#updateBrand"
+                                prefWidth="100"
+                                style="-fx-background-color: #2563eb;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;"/>
+
+                        <Button text="Delete"
+                                onAction="#deleteBrand"
+                                prefWidth="100"
+                                style="-fx-background-color: #dc2626;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;"/>
+
+                        <Button text="Clear"
+                                onAction="#clearFields"
+                                prefWidth="100"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- SEARCH -->
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT">
+
+                    <TextField fx:id="searchField"
+                               promptText="Search by brand name or country"
+                               prefWidth="350"/>
+
+                    <Button text="Search"
+                            onAction="#searchBrands"
+                            prefWidth="100"/>
+
+                    <Button text="Show All"
+                            onAction="#loadBrands"
+                            prefWidth="100"/>
+
+                </HBox>
+
+                <!-- TABLE -->
+                <TableView fx:id="brandsTable"
+                           VBox.vgrow="ALWAYS"
+                           prefHeight="450">
+
+                    <columns>
+
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="nameColumn"
+                                     text="Brand Name"
+                                     prefWidth="300"/>
+
+                        <TableColumn fx:id="countryColumn"
+                                     text="Country"
+                                     prefWidth="250"/>
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </ScrollPane>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #1f2937;
+                     -fx-padding: 10;">
+
+            <Label text="© FM GADGET POS"
+                   style="-fx-text-fill: #d1d5db;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
